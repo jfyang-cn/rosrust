@@ -208,7 +208,7 @@ fn join_connections(
     let mut subs: BTreeMap<usize, Sub> = BTreeMap::new();
     let mut existing_headers: Vec<HashMap<String, String>> = Vec::new();
 
-    let (data_tx, data_rx): (Sender<MessageInfo>, Receiver<MessageInfo>) = bounded(8);
+    let (data_tx, data_rx): (Sender<MessageInfo>, Receiver<MessageInfo>) = bounded(256);
 
     // Ends when subscriber or publisher sender is destroyed, which happens at Subscriber destruction
     loop {
